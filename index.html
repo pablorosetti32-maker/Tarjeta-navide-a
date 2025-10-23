@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>¡Cuidado... Santa viene por ti?</title>
+<style>
+  :root{--bg:#0b0b0d;--red:#d62828;--text:#fff}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#050506 0%,#0b0b0d 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:var(--text);text-align:center}
+  h1{font-size:2.2rem;margin:0 0 8px}
+  p{margin:0 0 18px;opacity:.9}
+  .name{font-weight:800;font-size:1.8rem;letter-spacing:0.5px}
+  /* mancha / tinta */
+  .ink{
+    position:relative;width:320px;height:220px;margin-top:28px;
+    overflow:visible;pointer-events:none;
+  }
+  .drop{
+    position:absolute;left:50%;transform:translateX(-50%);
+    width:180px;height:120px;border-radius:60% 40% 55% 45%/60% 40% 60% 40%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.05), transparent 20%),
+               linear-gradient(180deg,var(--red), #9a1d1d 70%);
+    filter:blur(0.6px);
+    animation: wobble 3.6s infinite ease-in-out;
+    mix-blend-mode:screen;
+  }
+  .drip{
+    position:absolute;left:50%;transform:translateX(-50%);top:80%;
+    width:8px;height:60px;border-radius:10px;background:linear-gradient(#b22121,#7b1515);
+    animation: drip 1.6s infinite ease-in;
+    opacity:0.95;
+  }
+  .drip::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;width:16px;height:16px;border-radius:50%;background:linear-gradient(#b22121,#7b1515)}
+  @keyframes drip{
+    0%{transform:translateX(-50%) translateY(-20px);opacity:0}
+    30%{opacity:1}
+    100%{transform:translateX(-50%) translateY(40px);opacity:0}
+  }
+  @keyframes wobble{
+    0%{transform:translateX(-50%) scale(1) rotate(-2deg)}
+    50%{transform:translateX(-50%) scale(1.02) rotate(2deg)}
+    100%{transform:translateX(-50%) scale(1) rotate(-2deg)}
+  }
+  /* pequeño footer/cta */
+  .cta{margin-top:18px;font-size:0.9rem;opacity:.8}
+  /* adaptativo */
+  @media (max-width:420px){
+    .ink{width:260px;height:180px}
+    .drop{width:150px;height:100px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Alerta festiva</h1>
+    <p>¡Atención!</p>
+    <div class="name" id="nameField">Alguien</div>
+    <div class="ink" aria-hidden="true">
+      <div class="drop"></div>
+      <div class="drip" style="left:40%;animation-delay:.2s"></div>
+      <div class="drip" style="left:60%;animation-delay:.6s;width:6px;height:45px"></div>
+      <div class="drip" style="left:50%;animation-delay:1s;width:10px;height:70px"></div>
+    </div>
+    <div class="cta">¿Listo para la sorpresa? 🎅</div>
+  </div>
+
+<script>
+  // lee el parámetro "name" de la URL y lo pone en la página
+  function getParam(name){
+    const params = new URLSearchParams(window.location.search);
+    return params.get(name) || '';
+  }
+  const raw = getParam('name');
+  // limpiar por seguridad (solo texto, sin HTML)
+  const nameSafe = raw.replace(/[^a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ \-_.]/g,'').trim();
+  document.getElementById('nameField').textContent = nameSafe ? nameSafe : 'alguien';
+</script>
+</body>
+</html>
